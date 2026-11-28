@@ -290,6 +290,7 @@ input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:var(--accent)
         <label id="mnMapRow"><span>Mapa</span><button type="button" class="ghost" id="mnImp">Importar .osu</button><button type="button" class="ghost" id="mnImpX" hidden>Quitar</button><input type="file" id="mnFile" accept=".osu" hidden></label>
         <button type="button" id="mnPlay">▶ Jugar</button>
         <button type="button" class="ghost" id="mnSilent" hidden>Jugar sin música</button>
+        <button type="button" class="ghost" id="mnBoardBtn">🏆 Ranking</button>
         <button type="button" class="ghost" id="mnBack">← Niveles</button>
         <div class="note" id="mnMsg"></div>
         <a class="lnk" id="mnYtLink" href="https://www.youtube.com/watch?v=mCUDrBQ7L-s" target="_blank" rel="noopener noreferrer">🔗 Abrir la canción en YouTube</a>
@@ -298,7 +299,15 @@ input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:var(--accent)
         <div class="mnh" id="mnTitleRes"></div>
         <div class="mnrank" id="mnRank"></div>
         <div class="mnrows" id="mnRows"></div>
-        <div class="mb"><button type="button" id="mnAgain">Reintentar</button><button type="button" class="ghost" id="mnToLv">Niveles</button><button type="button" class="ghost" id="mnExit">Cerrar</button></div>
+        <div class="note" id="mnRecMsg"></div>
+        <div class="mb"><button type="button" id="mnAgain">Reintentar</button><button type="button" class="ghost" id="mnToBoard">🏆 Ranking</button><button type="button" class="ghost" id="mnToLv">Niveles</button><button type="button" class="ghost" id="mnExit">Cerrar</button></div>
+      </div></div>
+      <div class="mnbox" id="mnBoard" hidden><div class="mnp">
+        <div class="mnh">🏆 Ranking</div>
+        <div class="note" id="mnBdTitle"></div>
+        <div id="mnBdList"></div>
+        <div class="note" id="mnBdMsg"></div>
+        <button type="button" class="ghost" id="mnBdBack">← Volver</button>
       </div></div>
     </div>
   </div>
@@ -493,6 +502,12 @@ window.MN_YT_NAME = null;
     return s;
   }
   /*I18N_END*/
+  [["Cargando ranking…", "Loading ranking…", "Загрузка рейтинга…"], ["Aún no hay marcas en este nivel.", "There are no scores on this level yet.", "На этом уровне пока нет результатов."], ["El ranking necesita Firebase conectado", "The ranking needs Firebase to be connected", "Для рейтинга нужно подключение к Firebase"], ["Guardando tu marca…", "Saving your score…", "Сохранение результата…"], ["No se pudo guardar tu marca (¿actualizaste las reglas?)", "Could not save your score (did you update the rules?)", "Не удалось сохранить результат (вы обновили правила?)"], ["Sin música: no cuenta en el ranking", "Without music: does not count for the ranking", "Без музыки: не учитывается в рейтинге"], ["Nivel de prueba: no cuenta en el ranking", "Test level: does not count for the ranking", "Тестовый уровень: не учитывается в рейтинге"], ["Mapa o BPM personalizado: no cuenta en el ranking", "Custom map or BPM: does not count for the ranking", "Своя карта или BPM: не учитывается в рейтинге"], ["OD más bajo que el del mapa: no cuenta en el ranking", "OD lower than the map’s: does not count for the ranking", "OD ниже, чем у карты: не учитывается в рейтинге"], ["Conéctate a Firebase para guardar tu marca", "Connect to Firebase to save your score", "Подключитесь к Firebase, чтобы сохранить результат"], ["← Volver", "← Back", "← Назад"], ["¿Borrar esta marca?", "Delete this score?", "Удалить этот результат?"]].forEach(function(r){TR[r[0]]=[r[1],r[2]];});
+  TP.unshift(
+    [/^🏆 ¡Nuevo récord personal! (.*)$/,'🏆 New personal best! $1','🏆 Новый личный рекорд! $1'],
+    [/^Tu mejor marca: (.*)$/,'Your best score: $1','Ваш лучший результат: $1'],
+    [/^Tu posición: #(\d+) · (.*)$/,'Your position: #$1 · $2','Ваша позиция: #$1 · $2']
+  );
   [["Velocidad (1–40)", "Speed (1–40)", "Скорость (1–40)"], ["Oscuridad del fondo", "Background dim", "Затемнение фона"]].forEach(function(r){TR[r[0]]=[r[1],r[2]];});
   TP.unshift([/^≈ (\d+) ms de caída$/,'≈ $1 ms fall time','≈ $1 мс падения']);
   [["Niveles", "Levels", "Уровни"], ["Dificultad", "Difficulty", "Сложность"], ["← Niveles", "← Levels", "← Уровни"], ["4 a 7 teclas (D F J K, con S y L o barra espaciadora según el mapa), o toca los círculos de abajo", "4 to 7 keys (D F J K, with S and L or the space bar depending on the map), or tap the circles at the bottom", "От 4 до 7 клавиш (D F J K, с S и L или пробелом, в зависимости от карты) или нажимайте на круги внизу"], ["🧪 Probar .osz (solo en este dispositivo)", "🧪 Try .osz (this device only)", "🧪 Проверить .osz (только на этом устройстве)"], ["Para añadir niveles: sube archivos .osz a la carpeta maps/ de tu repositorio de GitHub.", "To add levels: upload .osz files to the maps/ folder of your GitHub repository.", "Чтобы добавить уровни, загрузите файлы .osz в папку maps/ вашего репозитория GitHub."], ["Cargando niveles…", "Loading levels…", "Загрузка уровней…"], ["No hay más niveles todavía.", "There are no more levels yet.", "Других уровней пока нет."], ["No se pudo leer la lista de niveles. Si acabas de subir un .osz, espera 1–2 minutos.", "Could not read the level list. If you just uploaded an .osz, wait 1–2 minutes.", "Не удалось получить список уровней. Если вы только что загрузили .osz, подождите 1–2 минуты."], ["Leyendo el mapa…", "Reading the map…", "Чтение карты…"], ["Este .osz no tiene mapas de osu!mania.", "This .osz has no osu!mania maps.", "В этом .osz нет карт osu!mania."], ["No se pudo abrir ese .osz (¿ya se publicó en GitHub Pages?)", "Could not open that .osz (has it been published on GitHub Pages yet?)", "Не удалось открыть этот .osz (он уже опубликован на GitHub Pages?)"], ["No se pudo abrir ese .osz", "Could not open that .osz", "Не удалось открыть этот .osz"], ["Preparando audio…", "Preparing audio…", "Подготовка звука…"], ["Este mapa no trae audio. Puedes jugar sin música.", "This map has no audio. You can play without music.", "В этой карте нет звука. Можно играть без музыки."], ["No se pudo cargar el audio del mapa. Puedes jugar sin música.", "Could not load the map audio. You can play without music.", "Не удалось загрузить звук карты. Можно играть без музыки."], ["El navegador bloqueó el audio", "The browser blocked the audio", "Браузер заблокировал звук"]].forEach(function(r){TR[r[0]]=[r[1],r[2]];});
@@ -1786,6 +1801,7 @@ window.MN_YT_NAME = null;
     }).then(function(){
       var more=['profiles','purchases','elo','presence','typing','callpeers'].map(function(c){return db.doc(c+'/'+id).delete().catch(noop);});
       if(!banned)more.push(db.doc('roles/'+id).delete().catch(noop));
+      more.push(db.collection('mnscores').where('uid','==',id).get().then(function(s){return Promise.all(s.docs.map(function(d){return db.doc('mnscores/'+d.id).delete();}));}).catch(noop));
       return Promise.all(more);
     }).then(function(){return db.doc('accounts/'+id).delete();})
       .then(function(){return renumberAccounts();});
@@ -1978,7 +1994,7 @@ window.MN_YT_NAME = null;
     c.globalAlpha=1;return true;
   }
   var MN_KM={4:['d','f','j','k'],5:['d','f',' ','j','k'],6:['s','d','f','j','k','l'],7:['s','d','f',' ','j','k','l']};
-  var MN={player:null,ready:false,playing:false,base:0,frozen:0,started:false,src:'none',G:null,raf:0,to:0,ytLoading:false,ytQ:[],custom:null,down:[],ptr:{},cv:null,cx:null,cw:0,ch:0,set:{speed:18,spd:638,dim:60,od:5,bpm:270,off:0},bgTok:0,bgUrl:'',lv:null,au:null,auStarted:false,lastSync:0,lead:2000,km:{},tok:0,url:'',ytName:'Canción de YouTube',ytTried:false,ytSpan:null};
+  var MN={player:null,ready:false,playing:false,base:0,frozen:0,started:false,src:'none',G:null,raf:0,to:0,ytLoading:false,ytQ:[],custom:null,down:[],ptr:{},cv:null,cx:null,cw:0,ch:0,set:{speed:18,spd:638,dim:60,od:5,bpm:270,off:0},bgTok:0,bgUrl:'',bdTok:0,bdFrom:'mnMenu',run:null,lv:null,au:null,auStarted:false,lastSync:0,lead:2000,km:{},tok:0,url:'',ytName:'Canción de YouTube',ytTried:false,ytSpan:null};
   function mnWin(od){return [16,64-3*od,97-3*od,127-3*od,151-3*od,188-3*od];}
   function mnJudge(abs,w){for(var i=0;i<6;i++){if(abs<=w[i])return i;}return -1;}
   function mnKeyCount(k){return k<4?4:(k>7?7:k);}
@@ -2140,7 +2156,7 @@ window.MN_YT_NAME = null;
     var w=mnWin(parseInt($('mnOd').value,10)||0);
     $('mnWin').textContent='PERFECT ±'+w[0]+' · GREAT ±'+w[1]+' · GOOD ±'+w[2]+' · OK ±'+w[3]+' · MEH ±'+w[4]+' · MISS ±'+w[5]+' ms';
   }
-  function mnShow(which){['mnLevels','mnMenu','mnRes'].forEach(function(id){$(id).hidden=id!==which;});}
+  function mnShow(which){['mnLevels','mnMenu','mnRes','mnBoard'].forEach(function(id){$(id).hidden=id!==which;});}
 
   /* lista de niveles: archivos .osz de la carpeta maps/ del repositorio */
   function mnRepoInfo(){
@@ -2317,6 +2333,7 @@ window.MN_YT_NAME = null;
     MN.km={};(MN_KM[chart.keys]||MN_KM[4]).forEach(function(k,i){MN.km[k]=i;});
     MN.down=[];for(var i=0;i<chart.keys;i++)MN.down.push(false);
     MN.lastSync=0;
+    MN.run={info:mnBoardInfo(),od:MN.set.od,bpm:MN.set.bpm,custom:!!MN.custom,silent:MN.src==='none'};
     $('mnRes').hidden=true;
     ['mnLevels','mnMenu'].forEach(function(id){$(id).hidden=true;});
   }
@@ -2399,6 +2416,7 @@ window.MN_YT_NAME = null;
     row('Accuracy',st.accAll.toFixed(2)+'%');
     row('Max combo',String(G.maxCombo));
     for(var i=0;i<6;i++)row(MNJ[i].n,String(G.counts[i]),MNJ_SKIN[i].f[0]);
+    mnRecord(G,st);
     mnShow('mnRes');
   }
 
@@ -2502,7 +2520,7 @@ window.MN_YT_NAME = null;
   $('mnExit').onclick=mnClose;
   $('mnPlay').onclick=mnStart;
   $('mnSilent').onclick=mnStartSilent;
-  $('mnBack').onclick=function(){MN.tok++;mnClearBg();MN.G=null;MN.started=false;MN.playing=false;mnStopAudio();mnShow('mnLevels');mnRenderLevels();};
+  $('mnBack').onclick=function(){MN.tok++;MN.bdTok++;mnClearBg();MN.G=null;MN.started=false;MN.playing=false;mnStopAudio();mnShow('mnLevels');mnRenderLevels();};
   $('mnToLv').onclick=$('mnBack').onclick;
   $('mnAgain').onclick=function(){MN.G=null;MN.started=false;MN.playing=false;mnStopAudio();if(MN.lv)mnShowMenu();else mnShow('mnLevels');};
   $('mnOd').onchange=mnWinText;
@@ -2530,11 +2548,85 @@ window.MN_YT_NAME = null;
     var tok=++MN.tok;$('mnListMsg').textContent='Leyendo el mapa…';
     var fr=new FileReader();
     fr.onload=function(){
-      mnLoadOsz(fr.result,f.name).then(function(lv){if(tok!==MN.tok)return;$('mnListMsg').textContent='';MN.lv=lv;mnShowMenu();})
+      mnLoadOsz(fr.result,f.name).then(function(lv){if(tok!==MN.tok)return;$('mnListMsg').textContent='';lv.local=true;MN.lv=lv;mnShowMenu();})
         .catch(function(e){if(tok===MN.tok)$('mnListMsg').textContent=(e&&e.message==='mania')?'Este .osz no tiene mapas de osu!mania.':'No se pudo abrir ese .osz';});
     };
     fr.readAsArrayBuffer(f);
   };
+
+  /* ---------- ranking de Hueso Mania ---------- */
+  function mnFmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+  function mnSlug(s){
+    var str=String(s),x=0,i;
+    for(i=0;i<str.length;i++)x=(x*31+str.charCodeAt(i))>>>0;
+    return str.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40)+'_'+x.toString(36);
+  }
+  function mnBoardInfo(){
+    var lv=MN.lv;if(!lv)return null;
+    if(lv.kind==='yt')return {key:'yt_'+MN_VID+'__normal',title:mnYtName(),diff:'—',od:5,official:true};
+    var map=lv.maps[parseInt($('mnDiff').value,10)||0];if(!map)return null;
+    return {key:mnSlug(lv.name)+'__'+mnSlug(map.version+'|'+map.keys),title:lv.title,diff:(map.version||'?')+' · '+map.keys+'K',od:Math.round(map.od),official:!lv.local};
+  }
+  function mnEligible(run){
+    if(!run||!run.info)return 'Sin música: no cuenta en el ranking';
+    if(run.silent)return 'Sin música: no cuenta en el ranking';
+    if(!run.info.official)return 'Nivel de prueba: no cuenta en el ranking';
+    if(run.info.key.indexOf('yt_')===0&&(run.custom||run.bpm!==270))return 'Mapa o BPM personalizado: no cuenta en el ranking';
+    if(run.od<run.info.od)return 'OD más bajo que el del mapa: no cuenta en el ranking';
+    return '';
+  }
+  function mnSubmit(run,G,st){
+    var id=run.info.key+'__'+me.id;
+    var rec={k:run.info.key,uid:me.id,name:me.name,score:st.score,acc:Math.round(st.accAll*100)/100,combo:G.maxCombo,rk:mnRank(st.accAll),od:run.od,ts:Date.now(),lv:String(run.info.title).slice(0,80),df:String(run.info.diff).slice(0,40)};
+    return db.doc('mnscores/'+id).get().then(function(s){
+      var old=s.exists?s.data():null;
+      if(old&&old.score>=rec.score)return {best:old.score,improved:false};
+      return db.doc('mnscores/'+id).set(rec).then(function(){return {best:rec.score,improved:true};});
+    });
+  }
+  function mnRecord(G,st){
+    var run=MN.run,msg=$('mnRecMsg'),why=mnEligible(run);
+    $('mnToBoard').hidden=!(run&&run.info&&run.info.official);
+    if(why){msg.textContent=why;return;}
+    if(!db||!me){msg.textContent='Conéctate a Firebase para guardar tu marca';return;}
+    msg.textContent='Guardando tu marca…';
+    mnSubmit(run,G,st).then(function(r){
+      if(MN.run!==run)return;
+      msg.textContent=r.improved?('🏆 ¡Nuevo récord personal! '+mnFmt(r.best)):('Tu mejor marca: '+mnFmt(r.best));
+    }).catch(function(){if(MN.run===run)msg.textContent='No se pudo guardar tu marca (¿actualizaste las reglas?)';});
+  }
+  function mnOpenBoard(info,from){
+    MN.bdFrom=from;var tok=++MN.bdTok;
+    $('mnBdTitle').textContent=info.title+' · '+info.diff;$('mnBdList').textContent='';
+    mnShow('mnBoard');
+    if(!db){$('mnBdMsg').textContent='El ranking necesita Firebase conectado';return;}
+    $('mnBdMsg').textContent='Cargando ranking…';
+    db.collection('mnscores').where('k','==',info.key).get().then(function(s){
+      if(tok!==MN.bdTok)return;
+      var rows=s.docs.map(function(d){return {id:d.id,d:d.data()};}).sort(function(a,b){return b.d.score-a.d.score||a.d.ts-b.d.ts;});
+      var box=$('mnBdList'),mi=-1;box.textContent='';
+      $('mnBdMsg').textContent=rows.length?'':'Aún no hay marcas en este nivel.';
+      rows.forEach(function(r,i){if(me&&r.d.uid===me.id)mi=i;});
+      rows.slice(0,30).forEach(function(r,i){
+        var d=r.d,wrap=el('div'),row=el('div','rk'+(me&&d.uid===me.id?' me':'')),a=ACCS[d.uid];
+        row.appendChild(el('span','n',['🥇','🥈','🥉'][i]||(i+1)+'.'));
+        row.appendChild(nameEl(d.uid,a?a.name:d.name,null));
+        row.appendChild(el('b',null,mnFmt(d.score)));
+        if(isAdmin()){
+          var x=el('button','act','🗑');x.type='button';x.title='Borrar';
+          x.onclick=function(){uiConfirm('¿Borrar esta marca?',function(){db.doc('mnscores/'+r.id).delete().then(function(){mnOpenBoard(info,from);}).catch(function(){toast('No se pudo borrar');});});};
+          row.appendChild(x);
+        }
+        var sub=el('div','dsub');sub.setAttribute('data-nt','1');sub.style.padding='0 12px 6px';
+        sub.textContent=d.rk+' · '+Number(d.acc).toFixed(2)+'% · x'+d.combo+' · OD '+d.od;
+        wrap.appendChild(row);wrap.appendChild(sub);box.appendChild(wrap);
+      });
+      if(mi>=30)box.appendChild(el('div','note','Tu posición: #'+(mi+1)+' · '+mnFmt(rows[mi].d.score)));
+    }).catch(function(){if(tok===MN.bdTok)$('mnBdMsg').textContent='No se pudo cargar el ranking';});
+  }
+  $('mnBoardBtn').onclick=function(){var info=mnBoardInfo();if(info)mnOpenBoard(info,'mnMenu');};
+  $('mnToBoard').onclick=function(){if(MN.run&&MN.run.info)mnOpenBoard(MN.run.info,'mnRes');};
+  $('mnBdBack').onclick=function(){MN.bdTok++;mnShow(MN.bdFrom||'mnMenu');};
 
   /* ---------- diálogos propios ---------- */
   var dlgCb=null;
